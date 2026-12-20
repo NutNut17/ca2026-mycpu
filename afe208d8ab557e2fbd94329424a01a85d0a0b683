@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "P76145059",
+ "email": "howwilson11@gmail.com",
+ "head": "afe208d8ab557e2fbd94329424a01a85d0a0b683",
+ "base": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "008617fcd55c6f49d4f09806f5d78fbf8e32914bb86475059d271061618c4124",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 76,
+   "exercise": "1.5",
+   "quote": "    lane_data(i) := store_lanes(8 * i + 7, 8 * i)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Because it will avoid mistakes.\n\n\n\n\nextracts the i-th 8-bit byte lane (bits [7:0], [15:8], [23:16], [31:24]) from the already byte-aligned 32-bit store_lanes word in little-endian order using Chisel's inclusive (hi, lo) bit-slicinng"
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+   "line": 38,
+   "exercise": "1.8",
+   "quote": "  val value = MuxLookup(io.rd_source, io.alu_result) {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "WHen io.rd_source = RdSource.Alu the result is io.alu_result because RdSource.Alu is not explicitly listed in the Seq(). Any RV32I ALU/immediate/upper-immediate test will wrong becasue  the default argument were wrong"
+  }
+ ],
+ "answered_at": "2026-12-20T22:09:16+0800"
+}
