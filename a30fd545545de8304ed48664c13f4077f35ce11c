@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "P76145059",
+ "email": "howwilson11@gmail.com",
+ "head": "a30fd545545de8304ed48664c13f4077f35ce11c",
+ "base": "afe208d8ab557e2fbd94329424a01a85d0a0b683",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "software/programs/quiz-enc/routines.S"
+ ],
+ "change_sha256": "baceb844df0686c4068e26e38f5f50ec886f29e64e4790509cb65f2bd49e889a",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 67,
+   "exercise": null,
+   "quote": "    andi    t1, t1, 0x1",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "andi t1, t1, 0x1 masks off the upper bits of t1 after srli t1, a3, 12 to isolate off[12] at bit 0. That costs 1 extra cycle per call because slli t1, t1, 31 immediately shifts everything above bit 0 out of t1 anyway. In fact, replacing srli t1, a3, 12, andi t1, t1, 0x1, and slli t1, t1, 31 with a single slli t1, a3, 19 before or t0, t0, t1 saves 2 cycles per call"
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 17,
+   "exercise": null,
+   "quote": "    andi    a2, a2, 0x1f        # rd     [11:7]",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "a2 ia caller-saved register, it must preserve all callee-saved registers (s0–s11) and the stack pointer (sp), leaving them with the exact values they had on entry when quiz_mk_i returns the encoded word in a0"
+  }
+ ],
+ "answered_at": "2026-12-20T22:34:43+0800"
+}
