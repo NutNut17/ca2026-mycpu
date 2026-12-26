@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "P76145059",
+ "email": "howwilson11@gmail.com",
+ "head": "5b136690a44ec0b7cb237a09ff542b2ca0b2d41b",
+ "base": "a30fd545545de8304ed48664c13f4077f35ce11c",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "a5ffd1f4970bc8beecc66e4322de13e70010264783ffebc9b0720706d6c1e42f",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 214,
+   "exercise": "2.5",
+   "quote": "  io.req.ready  := state === DivState.Idle && !io.kill",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "divisorNegative captures the sign bit of the divisor while the divider is in the Setup cycle. The next lines use it to select the magnitude in divisor and to decide negate_result for the signed remainder or quotient; if it were taken from the wrong cycle the magnitudes would be wrong."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 43,
+   "exercise": "2.2",
+   "quote": "  val a33     = Cat(Mux(aSigned, io.a(31), false.B), io.a).asSInt",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The 33rd bit added by Cat makes io.a a signed 33-bit value before asSInt, choosing bit 31 as the sign bit only when aSigned is true and zero otherwise. That single signed multiplier then handles signed and unsigned operands"
+  }
+ ],
+ "answered_at": "2026-12-26T07:06:01+0000"
+}
