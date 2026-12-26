@@ -1,0 +1,44 @@
+{
+ "schema": 2,
+ "student": "P76145059",
+ "email": "howwilson11@gmail.com",
+ "head": "1316bd300e8d5c22a3d58ed31f1f3516c3142893",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "daeb2e67bf8787e5d015bf20143fd95ff654b4b6136dcf6e16688dccf3c204e6",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+   "line": 58,
+   "exercise": "1.1",
+   "quote": "  io.next_pc := Mux(io.redirect.valid, io.redirect.bits, io.pc_plus4)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line dicide whether to redirect or count on the nect counter. It has nothing to do with clock cycles"
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 63,
+   "exercise": null,
+   "quote": "    andi    a2, a2, 0x1f        # rs2    [24:20]",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "to mask out the bit[24:20] for rs2 it cost nothing more and it wont work without it\u001b[D\u001b[D\u001b[D\u001b["
+  }
+ ],
+ "answered_at": "2026-12-26T21:13:42+0800"
+}
